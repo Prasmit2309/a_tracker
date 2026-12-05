@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Asteroid Tracker</title>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class ="panel">
+    <input id="q" type="search" placeholder="Search for an asteroid..." autocomplete="off" />
+    <div class="res" id="res"></div>
+    <div class="info" id="info"></div>
+</div>
+<div class="bar">
+    <button id="play" class ="on">Play</button>
+    <select id="spd">
+        <option value="1">1day/s</option>
+        <option value="10">10day/s</option>
+        <option value="30">30day/s</option>
+        <option value="100">100day/s</option>
+        <option value="365">1year/s</option>
+    </select>
+    <span id="date"></span>
+    <button id="today">Today</button>
+    <button id="comp" class="on" title="Squash the distances to see innere planets better">Compress</button>
+    <button id="follow" title="Follow the selected body">Follow</button>
+    <button id="zo">-</button> <button id="zi">+</button>
+</div>
+</body>
+</html>
