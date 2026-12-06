@@ -109,5 +109,105 @@ let offset = [0,0,0];
 let screenSpots = [];
 
 
+// 3d
+function squash(p) {
+    if(!compress) return p;
+
+    const r = Math.hypot(p[0], p[1], p[2]) || 1;
+    const k = Math.sqrt(r) / r;
+    
+    return [p[0] * k, p[1] * k, p[2] * k];
 
 
+}
+
+function project(point) {
+    const p = squash(point);
+    const x = p[0] - offset[0];
+    const y = p[1] - offset[1];
+    const z = p[2] - offset[2];
+
+    const scale = (Math.min(canvas.width, canvas.height) / 12.4 ) * zoom;
+    const x1 = x * Math.cos(yaw) - y * Math.sin(yaw);
+    const y1 = x * Math.sin(yaw) + y * Math.cos(yaw);
+
+    return[
+        canvas.width / 2 + x1* scale,
+        canvas.height / 2 - (y1 * Math.sin(pitch) + z * Math.cos(pitch)) * scale,
+
+    ];
+
+
+
+
+    
+}
+
+
+
+// darwing orbit
+
+
+function drawOrbit(b) {
+    ctx.beginPath();
+
+
+    b.path.forEach((p,k) => {
+        const s = project(p);
+        if (k === 0) ctx.moveTo(s[0], s[1]);
+        else ctx.lineTo(s[0], s[1]);
+    } );
+
+    if (b === selected) {
+
+        ctx.strokeStyle = "#4fd1c5";
+        ctx.lineWidth = 2;
+
+    } else {
+        ctx.strokeStyle = b.type === "Planet"
+        ? "rgba(120,150,200,0.3)"
+      : "rgba(159,179,209,0.15)";
+      ctx.lineWidth = 1;
+
+    }
+
+
+    ctx.stroke();
+}
+
+function drawSun() {
+  const s = project ([0,0,0]);
+
+  const glow = ctx.createRadialGradient ( s[0], s[1], 0, s[0], s[1], 30);
+
+  glow.addColorStop(0, "#fff6c0");
+  glow.addColorStop(0.3, "rgba(255,190,70,0.6)");
+  glow.addColorStop(1, "rgba(255,160,0,0)");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(s[0] - 30, s[1] - 30, 60, 60);
+
+  ctx.fillStyle = "#fff2a8";
+  ctx.beginPath();
+  ctx.arc(s[0], s[1], 5, 0, Math.PI * 2);
+  ctx.fill();
+ 
+
+}
+
+function drawBody(b) {
+    const s = project(b.pos);
+    const isPlanet = b.type === "Planet";
+    screenSpots.push({ b: b, x: s[0], y: s[1]});
+
+    if (b === selected) {
+
+        ctx.strokeStyle = "#4fd1c5";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(s[0], s[1], 11, 0, Math.PI * 2);
+        ctx.stroke();
+        
+    }
+
+}
