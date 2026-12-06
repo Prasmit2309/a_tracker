@@ -2,7 +2,7 @@ body {
 
     margin: 0;
     height: 100%;
-    background: #05060d;
+    background: #070b14;
     color:#e6eaff;
     font:14px system-ui, sans-serif;
 }
@@ -26,8 +26,8 @@ canvas {
     max-height:70%;
     overflow:auto;
     padding:10px;
-    background:rgba(15,20,40,0.9);
-    border: 1px solid #876a3c;
+    background:#0a1020;
+    border: 1px solid #1f2a44;
     border-radius:8px;
 
 }
@@ -37,7 +37,7 @@ input{
     padding:9px;
     background:#dfbf5d;
     color:#ffffff;
-    border:3px solid #622316;
+    border:3px solid #1f2a44;
 
 }
 /*search result button*/
@@ -49,7 +49,7 @@ input{
     padding:4px 10px;
     background:#622316;
     color:#e6eaff;
-    border:1px solid #876a3c;
+    border:1px solid #1f2a44;
     border-radius:20px;
     cursor:pointer;
 
@@ -57,7 +57,7 @@ input{
 
 
 .on{
-    border-color:#382000;
+    border-color:#1f2a44;
     color:#382000;
 
 }
@@ -71,7 +71,7 @@ input{
 
 .info h3{
     margin: 0 0 4px;
-    color:#854c03;
+    color:#ffffff;
 
 
 }
@@ -80,7 +80,7 @@ input{
     display:flex;
     justify-content:space-between;
     padding:2px 0;
-    border-bottom:1px solid #dfbf5d;
+    border-bottom:1px solid #1f2a44;
 
 }
 
@@ -103,8 +103,8 @@ input{
     width:max-content;
     max-width:calc(100% - 20px);
     padding: 6px 9px;
-    background:rgba(15,20,40,0.9);
-    border: 1px solid #dfbf5d;
+    background:rgba(13, 19, 34, 0.92);
+    border: 1px solid #1f2a44;
     border-radius:10px;
 
 }
@@ -112,9 +112,9 @@ input{
 .bar button,
 .bar select{
     padding:6px 10px;
-    background:#622316;
+    background:#16203a;
     color:#e6eaff;
-    border:1px solid #876a3c;
+    border:1px solid #1f2a44;
     border-radius:8px;
     cursor:pointer;   
 
@@ -123,6 +123,6 @@ input{
 #date{
     min-width:80px;
     text-align:center;
-    color:#dfbf5d;
+    color:#ffffff;
 
 }
