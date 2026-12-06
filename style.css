@@ -91,7 +91,7 @@ input{
 
 /*bottom contro, bar, speed, time, folow etc*/
 .bar{
-    postion:absolute;
+    position:absolute;
     bottom:10px;
     left:50%;
     transform:translateX(-50%);
