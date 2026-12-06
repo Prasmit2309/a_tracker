@@ -1,1 +1,128 @@
-:root{color-scheme: dark; --bg: #05060d;--panel:rgba(14,18,34,.88);--line:#2a3150;--tx:#e6eaff;--mut:#8b93b8; --ac:#ffb454;box-sizing:border-box; }
+body {
+
+    margin: 0;
+    height: 100%;
+    background: #05060d;
+    color:#e6eaff;
+    font:14px system-ui, sans-serif;
+}
+
+canvas {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    cursor:grab;
+
+}
+/*search bar and information*/
+.panel {
+    position:absolute;
+    top:10px;
+    left:10px;
+    width:300px;
+    max-width:calc(100% - 20px);
+    max-height:70%;
+    overflow:auto;
+    padding:10px;
+    background:rgba(15,20,40,0.9);
+    border: 1px solid #2a3150;
+    border-radius:8px;
+
+}
+input{
+    width:100%;
+    box-sizing:border-box;
+    padding:9px;
+    background:#011dad;
+    color:#36eaff;
+    border:3px solid #2a3150;
+
+}
+/*search result button*/
+.res{
+    margin-top:8px;
+}
+.res button{
+    margin:2px;
+    padding:4px 10px;
+    background:#131830;
+    color:#e6eaff;
+    border:1px solid #2a3150;
+    border-radius:20px;
+    cursor:pointer;
+
+}
+
+
+.on{
+    border-color:#382000;
+    color:#382000;
+
+}
+
+/*information of asteroids*/
+.info{
+    margin-top:10px;
+    font-size:14px;
+    line-height:1.75;
+}
+
+.info h3{
+    margin: 0 0 4px;
+    color:#854c03;
+
+
+}
+
+.info div{
+    display:flex;
+    justify-content:space-between;
+    padding:2px 0;
+    border-bottom:1px solid #1b2140;
+
+}
+
+.info span{
+    color:#8b93b8;
+}
+
+
+/*bottom contro, bar, speed, time, folow etc*/
+.bar{
+    postion:absolute;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    justify-content:center;
+    width:max-content;
+    max-width:calc(100% - 20px);
+    padding: 6px 9px;
+    background:rgba(15,20,40,0.9);
+    border: 1px solid #2a3150;
+    border-radius:10px;
+
+}
+
+.bar button,
+.bar select{
+    padding:6px 10px;
+    background:#171d38;
+    color:#e6eaff;
+    border:1px solid #2a3150;
+    border-radius:8px;
+    cursor:pointer;   
+
+}
+
+#date{
+    min-width:80px;
+    text-align:center;
+    color:#8b93b8;
+
+}
