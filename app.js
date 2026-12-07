@@ -209,5 +209,10 @@ function drawBody(b) {
         ctx.stroke();
         
     }
+  ctx.fillStyle = b.color;
+  ctx.beginPath();
+  ctx.arc(s[0], s[1], 11, 0, Math.PI * 2);
+
+
 
 }
