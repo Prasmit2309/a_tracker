@@ -211,8 +211,66 @@ function drawBody(b) {
     }
   ctx.fillStyle = b.color;
   ctx.beginPath();
-  ctx.arc(s[0], s[1], 11, 0, Math.PI * 2);
+  ctx.arc(s[0], s[1], isPlanet ? 4.5 : 3, 0, Math.PI * 2);
+  ctx.fill();
 
-
-
+  if (isPlanet || b === selected || b === hovered || zoom > 2.2) {
+        ctx.fillStyle = b === selected ? "#4fd1c5" : "rgba(230,234,255,0.85)";
+            ctx.fillText(b.name, s[0] + 8, s[1] - 6);
+  }
 }
+
+// animate
+let lastTime = performance.now();
+
+function frame(now) {
+      if (playing) {
+            days += ((now - lastTime) / 1000) * Number($("spd").value);
+      }
+
+        lastTime = now;
+
+          // Clear canvas to reveal CSS space.jpg background
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+              all.forEach(b => b.pos = getPosition(b, days));
+
+                offset = follow && selected    ? squash(selected.pos)
+                    : [0, 0, 0];
+
+                      all.forEach(drawOrbit);
+                        drawSun();
+
+                          screenSpots = [];
+                            ctx.font = "11px system-ui";
+
+                              all.forEach(drawBody);
+
+                                $("date").textContent = new Date(
+                                        startOfTime + days * 86400000
+                                ).toISOString().slice(0, 10);
+
+                                  if  (selected) showInfo();
+
+                                    requestAnimationFrame(frame);
+                            }
+// INFO PANEL 
+function showInfo() {
+ const b = selected;
+
+    const sunDist = Math.hypot(b.pos[0], b.pos[1], b.pos[2]);
+
+     const earthDist = Math.hypot(
+     b.pos[0] - earth.pos[0],
+     b.pos[1] - earth.pos[1],
+    b.pos[2] - earth.pos[2] );
+}
+                                      
+                                
+      
+
+  
+
+
+
+
