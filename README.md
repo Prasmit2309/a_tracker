@@ -1,6 +1,26 @@
-# a_tracker
+# A_Tracker
+### by prasmit.
 
-this is still a draft a better version coming soon,
-this is a web app to track asteroids, the aim is to create the web app so that there is an interactive space where you are in space and in our solar system.
-you can track asteroids, planets and other bodies in our solar system and their orbits around the sun.
-also a plus is to be able to search and find any asteroid somebody is looking for and be able to see where it is and all about it.
+
+An Interactive 3D solar system and asteroid tracking web app.
+## About
+ This Asteroid Tracker is a web based project desgined to make exploring our solar system better, more interactive and easier witout all the complicated data many other such solar systems have.
+
+## features:
+ Interactive 3D solar system
+ Planet orbit visualisation
+ Asteroid Search and Selection
+
+## next updates/goals??:
+  my plan is to  next :
+    add 3d models which are more detailed and cooler
+    add way more bodies like asteroids, dwarf planets... etc...
+    then work on ui design because so far its.. questionable .
+    afterwards i plan on adding more bars of information, like probability of hitting earth and more accurate information.
+
+
+## how to use:
+  use this link : https://prasmit2309.github.io/a_tracker/ to access the app, you can also run it locally by cloning the project or downloading, the open the folder and then run the html file or use a local server. 
+
+
+![Image Alt](https://github.com/Prasmit2309/a_tracker/blob/main/asteroid%20tracker%20.png?raw=true)
