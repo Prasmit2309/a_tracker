@@ -1,3 +1,4 @@
+
 const RAD = Math.PI / 180;
 const $ = id => document.getElementById(id);
 
@@ -224,37 +225,39 @@ function drawBody(b) {
 let lastTime = performance.now();
 
 function frame(now) {
-      if (playing) {
-            days += ((now - lastTime) / 1000) * Number($("spd").value);
-      }
+  if (playing) {
+   days += ((now - lastTime) / 1000) * Number($("spd").value);
+  }
 
-        lastTime = now;
+  lastTime = now;
 
-          // Clear canvas to reveal CSS space.jpg background
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+ ctx.fillStyle = "#000000";
+ ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-              all.forEach(b => b.pos = getPosition(b, days));
 
-                offset = follow && selected    ? squash(selected.pos)
-                    : [0, 0, 0];
+   all.forEach(b => b.pos = getPosition(b, days));
 
-                      all.forEach(drawOrbit);
-                        drawSun();
+   offset = follow && selected    ? squash(selected.pos)
+   : [0, 0, 0];
 
-                          screenSpots = [];
-                            ctx.font = "11px system-ui";
+    all.forEach(drawOrbit);
+      drawSun();
 
-                              all.forEach(drawBody);
+    screenSpots = [];
+    ctx.font = "11px system-ui";
 
-                                $("date").textContent = new Date(
-                                        startOfTime + days * 86400000
-                                ).toISOString().slice(0, 10);
+    all.forEach(drawBody);
 
-                                  if  (selected) showInfo();
+    $("date").textContent = new Date(
+      startOfTime + days * 86400000
+      ).toISOString().slice(0, 10);
 
-                                    requestAnimationFrame(frame);
-                            }
-// INFO PANEL 
+      if  (selected) showInfo();
+
+      requestAnimationFrame(frame);
+}
+// info panel 
 function showInfo() {
  const b = selected;
 
@@ -295,7 +298,7 @@ function showInfo() {
   $("info").innerHTML = html;
 }
 
-// ---------- SEARCH ----------
+// search bar
 function select(b) {
   selected = b;
 
@@ -346,7 +349,7 @@ $("q").addEventListener("keydown", e => {
   }
 });
 
-// ---------- MOUSE ----------
+// mouse movemente
 function bodyAt(x, y, range) {
   let best = null;
 
@@ -396,7 +399,7 @@ canvas.addEventListener("wheel", e => {
   zoom = Math.max(0.3, Math.min(60, zoom));
 }, { passive: false });
 
-// ---------- BUTTONS ----------
+// buttons
 $("zi").onclick = () => zoom = Math.min(60, zoom * 1.4);
 $("zo").onclick = () => zoom = Math.max(0.3, zoom / 1.4);
 $("today").onclick = () => days = today();
