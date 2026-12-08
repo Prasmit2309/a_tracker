@@ -264,7 +264,164 @@ function showInfo() {
      b.pos[0] - earth.pos[0],
      b.pos[1] - earth.pos[1],
     b.pos[2] - earth.pos[2] );
+    
+     const rows = [
+    ["Type", b.type],
+    ["Distance from Sun", sunDist.toFixed(3) + " AU"],
+  ];
+
+  if (b !== earth) {
+    rows.push([
+      "Distance from Earth",
+      earthDist.toFixed(3) + " AU (" +
+      Math.round(earthDist * 149.6) + " M km)"
+    ]);
+  }
+
+  rows.push(["Orbit period", Math.pow(b.a, 1.5).toFixed(2) + " yr"]);
+  rows.push(["Closest to Sun", (b.a* (1 - b.e)).toFixed(3) + " AU"]);
+  rows.push(["Farthest from Sun", (b.a * (1 + b.e)).toFixed(3) + " AU"]);
+  rows.push(["Eccentricity", b.e]);
+  rows.push(["Inclination", b.i + "°"]);
+
+  let html = "<h3>" + b.name + "</h3>";
+
+  rows.forEach(r => {
+    html += "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>";
+  });
+
+  html += '<div class="hint" style="border:0">Positions are approximate (educational).</div>';
+
+  $("info").innerHTML = html;
 }
+
+// ---------- SEARCH ----------
+function select(b) {
+  selected = b;
+
+  if (!b) $("info").innerHTML = "";
+
+  showResults();
+}
+
+function showResults() {
+  const text = $("q").value.trim().toLowerCase();
+
+  const matches = all    
+    .filter(b => b.name.toLowerCase().includes(text))
+    .slice(0, text ? 10 : 30);
+
+  $("res").innerHTML = "";
+
+  matches.forEach(b => {
+    const btn = document.createElement("button");
+    btn.textContent = b.name;
+
+    if (b === selected) btn.className = "on";
+
+    btn.onclick = () => {
+      select(b);
+      if (zoom < 2) zoom = 2;
+    };
+
+    $("res").appendChild(btn);
+  });
+
+  if (matches.length === 0) {
+    $("res").textContent = "No match in this catalog.";
+  }
+}
+
+$("q").addEventListener("input", showResults);
+
+$("q").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+
+  const text = $("q").value.trim().toLowerCase();
+  const found = all.find(b => b.name.toLowerCase().includes(text));
+
+  if (found) {
+    select(found);
+    if (zoom < 2) zoom = 2;
+  }
+});
+
+// ---------- MOUSE ----------
+function bodyAt(x, y, range) {
+  let best = null;
+
+  screenSpots.forEach(s => {
+    const d = Math.hypot(s.x - x, s.y - y);
+
+    if (d < range) {
+      range = d;
+      best = s.b;
+    }
+  });
+
+  return best;
+}
+
+let dragging = false;
+let moved = false;
+
+canvas.addEventListener("pointerdown", e => {
+  dragging = true;
+  moved = false;
+  canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove", e => {
+  if (dragging) {
+    moved = true;
+    yaw += e.movementX * 0.006;
+
+    pitch = Math.max(
+      0.05,
+      Math.min(Math.PI / 2, pitch + e.movementY * 0.006)
+    );
+  } else {
+    hovered = bodyAt(e.clientX, e.clientY, 14);
+  }
+});
+
+canvas.addEventListener("pointerup", e => {
+  dragging = false;
+  if (!moved) select(bodyAt(e.clientX, e.clientY, 16));
+});
+
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoom *= e.deltaY < 0 ? 1.12 : 0.89;
+  zoom = Math.max(0.3, Math.min(60, zoom));
+}, { passive: false });
+
+// ---------- BUTTONS ----------
+$("zi").onclick = () => zoom = Math.min(60, zoom * 1.4);
+$("zo").onclick = () => zoom = Math.max(0.3, zoom / 1.4);
+$("today").onclick = () => days = today();
+
+$("play").onclick = e => {
+  playing = !playing;
+  e.target.textContent = playing ? "⏸" : "▶";
+  e.target.classList.toggle("on", playing);
+};
+
+$("comp").onclick = e => {
+  compress = !compress;
+  e.target.classList.toggle("on", compress);
+};
+
+$("follow").onclick = e => {
+  follow = !follow;
+  e.target.classList.toggle("on", follow);
+};
+
+showResults();
+requestAnimationFrame(frame); 
+ 
+
+
                                       
                                 
       
